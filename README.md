@@ -1,103 +1,165 @@
-# Lean4Human Proof Workspace
+# Least sums with one through five hundred representations by distinct upper twin primes
 
-**English** · [简体中文](#简体中文)
+## Original statement
 
-Lean4Human discovers open propositions and builds the **kernel-verified Human Knowledge Graph**. Logical space provides the philosophical foundation for this shared graph. Every intelligible structure has a logic. A claim that can be stated clearly as a closed Lean 4 proposition `P` can be formalized in the graph and settled by a Lean kernel-checked proof of `P` or `¬P` under its registered assumptions.
+Call $p$ an upper twin prime if both $p$ and $p-2$ are prime. For a positive integer $m$, let $R(m)$ count the pairs of upper twin primes $p<q$ with $p+q=m$.
 
-Use this template to host one closed formalizable Lean 4 proposition `P`. The target registry starts empty. A maintainer registers the source, its exact location and the Lean statement. Contributors can then submit a proof of either `P` or `¬ P`. To see which versions of the Books template and the Mathesis layer are installed, run `./tbook template status` from the repository root.
+For $n\ge 1$, let $a(n)$ be the least positive $m$ with $R(m)=n$, or $-1$ if none exists.
 
-**Mathematics** and **Quantum & Theoretical Physics** lead the catalogue. Mathematical topics span number theory, combinatorics, graph theory, algebra, geometry, analysis, and probability. Physics topics include quantum information, Bell nonlocality, quantum channels, mathematical physics, bosonic Hamiltonian spectra, and statistical mechanics. Computation and any axiomatic science can contribute claims under the same closed-proposition criterion.
+For $1\le n\le 500$, the successive values of $a(n)$ are listed below, eight per full row. In particular $a(3)=116$, whose only representations are $7+109$, $13+103$ and $43+73$.
 
-Each topic repository contributes one frozen proposition `P` to the Human Knowledge Graph. Its permanent problem ID leads back to the exact source and location. Inventories map relationships across a work’s statements, including reuse of existing results and derivation from other statements in the same work.
+$12,50,116,242,290,212,704,662$
 
-The proof workflow compiles the submission with Lean 4, checks the exact proposition or its negation and restricts the axioms it may use. The container has a read-only root filesystem and resource limits. Network isolation is optional. NanoDa, a second Lean kernel replay and extra examples are off by default. Check the [original evidence](lean/PROOF_SUBMISSION.md#what-the-trusted-ci-standard-requires) to see which checks ran.
+$1292,1334,2072,1892,2342,3722,3614,2312$
 
-Browse the Lean4Human problem catalog. [English catalog](https://lean4human.org/en/problems) · [简体中文题库](https://lean4human.org/zh/problems)
+$3542,4790,4412,6122,4202,3572,5702,5252$
 
-## Set up a workspace
+$6722,5852,6512,8402,10892,8192,6932,10952$
 
-The template already contains the proof workflows and pinned Lean environment. If you used **Use this template** to create a repository, bind the empty registry and both tool configuration files to its repository name before registering a target. Then check the installed layout from the repository root. [Instance setup](PROJECT.md#merge-rules-for-proof-prs) · [How to register a proposition](lean/PROPOSITION.md)
+$10292,11972,10922,14282,11552,16382,17252,17222$
 
-```sh
-bash docs/layer-mathesis/mathesis check --layout-only
-```
+$18062,16172,18482,13862,20132,17852,16592,23102$
 
-The layout check reads `lean/targets.json`. With an empty registry, it reports `workspace-installed` and `research_ready: false`. Proof submissions open once the maintainer registers the target and marks it ready. The proposition is undecided while there is no verified solution, including after a failed build. A verified proof of the proposition gives `proved`. A verified proof of its negation gives `disproved`.
+$22472,28382,24992,29822,28562,21212,32342,34232$
 
-A proof can opt into the official trureturing library. The proof workflow resolves the version requested in the solution. [Choose an upstream version](lean/PROOF_SUBMISSION.md#use-a-theorem-from-trureturing)
+$27722,34202,22682,27302,33812,33392,35072,43682$
 
-## Try the examples
+$38810,30032,44312,47462,34412,37622,46412,40952$
 
-- Copy the Mathesis LaTeX manuscript to your writing directory and supply your authors, statement and references. [Sample manuscript](docs/layer-mathesis/manuscript/note.tex)
-- With Lean installed, run `lake exe cache get && lake build Solution` inside `lean/demo/` to compile a proof of the binomial square identity for all integers. The demo is a standalone practice exercise. [Demo statement](lean/demo/Target.lean) · [Worked proof](lean/demo/Solution.lean)
+$43472,50822,56492,36962,52292,54602,39272,46202$
 
-## Submit a proof
+$51482,63002,68252,51872,43892,59672,77282,79802$
 
-1. Find the ready target ID and source location in `lean/targets.json`. Read the exact proposition in `lean/targets/<id>/Target.lean`.
-2. To prepare a local editor workspace, [build the CLI](lean/PROOF_SUBMISSION.md#prepare-and-submit) at the `harness_revision` in `lean/targets.json`. Run `mathesis-proof-harness paper-prepare . <id>` from the repository root with the registered ID.
-3. Import `Target` in `lean/proofs/<id>/Solution.lean`. To prove the proposition, declare `wishpool_solution : wishpool_target_prop`. To disprove it, declare `wishpool_disproof : ¬ wishpool_target_prop`. If you have a counterexample, use it to derive the negation in Lean. Place any helper modules under `lean/proofs/<id>/Modules/`.
-4. Enable Actions in your fork and push the branch containing your solution and helpers. In your fork’s Actions tab, open the **Paper target contribution** run for the commit you pushed and check the **Fork proof precheck** job. Once it passes for your latest commit, open a pull request against `main`. If you opened one early, close it and open a new PR from the same branch. You can also reopen the original PR to keep its discussion. Read **Mathesis paper proof** on the current PR commit. Open the linked run to see the original proof receipt. In a Lean4Human topic, the portal records whether Lean verified the proposition or its negation.
+$71402,66572,61712,70382,72932,67652,55862,64262$
 
-For a worked submission and the repository's branch and PR conventions, see the [proof submission guide](lean/PROOF_SUBMISSION.md) and [contributing guide](PROJECT.md#contributing). Contributors confirm CC BY 4.0 for original proof contributions in the PR body. [Content contribution terms](PROJECT.md#content-contribution-terms)
+$71192,82502,74342,78962,73922,81902,88202,79172$
 
-In a Lean4Human topic repository, the first verified proof or disproof merged into protected `main` settles the proposition. Lean4Human permanently records the author's GitHub identity in its ledger using the account's immutable numeric ID, and the author becomes the topic maintainer. After that merge, only the first author or users with write, maintain, or admin access to the topic repository may submit CI-verified updates. Lean4Human automatically closes PRs targeting `main` from other authors. [Attribution and merge rules](https://github.com/the-omega-institute/lean4human/issues/133)
+$97442,81512,83162,60062,78542,90482,91772,98912$
 
-Read how Lean4Human verifies proofs and assigns credit. Explore inventories of complete works and their links to propositions. The Honors Hall recognizes first verified solutions on Lean4Human and contributions to paper mapping. [Story](https://lean4human.org/en/story) · [Charted Papers & Works](https://lean4human.org/en/papers) · [Honors Hall](https://lean4human.org/en/leaderboard)
+$100982,110042,106082,76232,108812,95132,93062,87782$
 
-Link the GitHub account you use to submit proofs to see your first accepted solutions and later verified PRs under **My verified solutions**. [Account Honors & Verified Solutions](https://lean4human.org/en/account)
+$106682,87362,107732,122222,85472,90092,98672,99332$
 
-To correct credit for a proof or disproof, select **Report an attribution error on GitHub (public)** on its problem page.
+$101222,97682,108572,103952,129782,128522,126212,122432$
 
-In the A008365 example, the maintainer registered Detlefs's conjecture and a contributor used 17 as a counterexample. The solution-only PR received a `disproved` receipt. GitHub blocked a separate PR that also changed the target. [Registered proposition](https://github.com/the-omega-institute/lean4human-prover-example-a008365/pull/2) · [Verified disproof](https://github.com/the-omega-institute/lean4human-prover-example-a008365/pull/4) · [Rejected target change](https://github.com/the-omega-institute/lean4human-prover-example-a008365/pull/5)
+$111932,138182,115502,139022,103532,136952,122852,125402$
 
-## 简体中文
+$106262,125972,144482,124742,127052,133982,147422,181262$
 
-[English](#lean4human-proof-workspace) · **简体中文**
+$155432,140492,131672,180602,136292,133772,117392,143222$
 
-Lean4Human 致力于发现未知命题，共同构建**机器可核验的人类知识图谱**。逻辑空间是这张统一图谱的哲学基础。每一种可理解的结构都有其逻辑。能够清楚表述为闭合 Lean 4 命题 `P` 的主张都可以形式化并纳入图谱，由 Lean 内核核验 `P` 或 `¬P` 的证明，在已登记的假设下确定结论。
+$161702,154772,139232,166322,155612,117812,171602,170522$
 
-这个模板供每个下游项目承载一个可形式化为闭合 Lean 4 命题的 `P`。模板自带空的目标登记表。创建项目后，维护者提交命题原文、出处和 Lean 陈述，贡献者可以用 Lean 证明 `P` 或 `¬ P`。克隆后，在仓库根目录用 `./tbook template status` 查看书库和 Mathesis 两层的安装状态。
+$175562,184802,157742,193622,177242,199922,181832,193832$
 
-**数学**与**量子及理论物理**是题库的主要领域。数学涵盖数论、组合数学、图论、代数、几何、分析和概率。物理涵盖量子信息、Bell 非定域性、量子信道、数理物理、玻色哈密顿量的谱和统计力学。计算科学和其他公理化科学的主张也适用同一闭合命题准入条件。
+$191312,171362,204932,217562,199502,227012,199292,203492$
 
-每个题仓在 Lean4Human 的人类知识图谱中保存一个已冻结的命题 `P`。通过永久题号可回查命题的确切来源及原文定位。作品清单记录陈述之间的关系，包括复用已有结果和从同一作品的其他条目推导。
+$227852,191522,159392,166532,120122,177452,239192,164012$
 
-题仓用 Lean 4 编译解答，核对证明的目标恰好是原命题或其否定，并检查所用公理是否在许可范围内。容器的根文件系统只读，资源用量受限，不强制断网。NanoDa、二次 Lean 内核回放和额外样例默认均关闭。请查看[原始证据](lean/PROOF_SUBMISSION.md#what-the-trusted-ci-standard-requires)确认实际执行的检查。
+$226802,198662,202022,224912,185642,169052,235832,203282$
 
-可在 Lean4Human 题库浏览命题。[简体中文题库](https://lean4human.org/zh/problems) · [English catalog](https://lean4human.org/en/problems)
+$234782,182912,231422,215462,231002,230582,219452,263342$
 
-### 初始化与本地检查
+$205592,201632,210212,275522,194042,260612,207062,196352$
 
-模板已包含证明工作流和固定版本的 Lean 环境。手动从模板建仓后，先将空的命题登记表和两份工具配置绑定到新仓，再从仓库根目录检查布局。[实例初始化](PROJECT.md#命题-pr-的合并规则) · [命题准备指南](lean/PROPOSITION.md)
+$258722,281012,251372,237932,221342,214832,180182,267752$
 
-```sh
-bash docs/layer-mathesis/mathesis check --layout-only
-```
+$224072,226382,279932,248642,271322,237512,335372,242972$
 
-布局检查读取 `lean/targets.json`。登记表为空时，安装报告为 `workspace-installed`、`research_ready: false`。维护者登记并开放唯一命题后才接受证明。登记后，解答可以暂空，结论为待定。Lean 验证原命题后记为成立（`proved`），验证同一命题的否定后记为不成立（`disproved`）。编译失败时仍为待定。
+$319022,267962,275732,265652,256412,325052,283712,233312$
 
-解答可以按需启用 trureturing 官方库。证明工作流在验证本次提交时解析解答指定的版本。[选择上游版本](lean/PROOF_SUBMISSION.md#使用-trureturing-定理)
+$330542,303242,275312,296102,322772,295682,394802,311612$
 
-### 本地样稿与 Lean demo
+$272582,347552,240242,328022,281822,351782,297992,259352$
 
-- `docs/layer-mathesis/manuscript/note.tex` 是 Mathesis 的 LaTeX 样稿。复制到自己的写作目录，填写实际作者、陈述和参考文献。
-- `lean/demo/` 是初始化安装的独立 Lean 练习。已安装 Lean 的贡献者可以在该目录运行 `lake exe cache get && lake build Solution`，编译对任意整数成立的完全平方公式。这个练习的命题与解答只用于演示。[命题](lean/demo/Target.lean) · [解答](lean/demo/Solution.lean)
+$286862,297572,349232,307232,380732,336842,270272,338522$
 
-### 提交证明
+$333272,274892,385562,303032,284132,322142,327182,358022$
 
-1. 从 `lean/targets.json` 找到已开放的命题 ID 与原文定位，并阅读 `lean/targets/<id>/Target.lean`。
-2. 如需本地编辑环境，按 `lean/targets.json` 的 `harness_revision` [构建命令行工具](lean/PROOF_SUBMISSION.md#prepare-and-submit)。在仓库根目录运行 `mathesis-proof-harness paper-prepare . <id>` 生成 Lake 工作区。将 `<id>` 换成登记表中的 ID。
-3. 在 `lean/proofs/<id>/Solution.lean` 导入 `Target`，选择一个方向。证明原命题时声明 `wishpool_solution : wishpool_target_prop`，否证时声明 `wishpool_disproof : ¬ wishpool_target_prop`。给出反例时，用它推出原命题的否定。需要辅助模块时放在 `lean/proofs/<id>/Modules/`。
-4. 在自己的 fork 启用 Actions，推送只包含解答及辅助模块的分支。在 fork 的 Actions 页面打开本次提交的 **Paper target contribution** 运行，确认最新提交的 **Fork proof precheck** 通过后，向题仓的 `main` 发起 PR。如果已经提前开了 PR，关闭后从同一分支新开一个即可。想保留讨论，也可以重新打开原 PR。查看当前提交的 **Mathesis paper proof** 检查结果。打开对应运行可查看原始回执。在 Lean4Human 题仓中，门户记录 Lean 验证的是原命题还是其否定。
+$367292,335582,286442,278462,339152,334952,318782,378422$
 
-具体示例见 [Mathesis 解答提交指南](lean/PROOF_SUBMISSION.md)。提交人在 PR 正文确认对原创证明贡献采用 CC BY 4.0。[内容共创协议](PROJECT.md#内容共创协议) · [贡献与协作规范](CONTRIBUTING.md)
+$348812,346502,379262,300302,423362,339572,344192,459272$
 
-在 Lean4Human 题仓中，首个通过验证并合入受保护 `main` 分支的证明或否证确定命题的结论。Lean4Human 用作者 GitHub 账号不可变的数字 ID 将其身份永久记入账本，作者成为题仓维护者。此后，只有首证作者或拥有该题仓 `write`、`maintain` 或 `admin` 权限的用户可以提交经 CI 验证的更新。Lean4Human 会自动关闭其他作者发往 `main` 的 PR。[署名与合并规则](https://github.com/the-omega-institute/lean4human/issues/133)
+$351542,398972,328442,394592,382202,413492,327602,289172$
 
-了解 Lean4Human 如何核验证明和记录署名，并查阅完整作品的清单及其关联命题。荣耀殿堂表彰本站首解和文献测绘贡献。[故事](https://lean4human.org/zh/story) · [文献测绘成果](https://lean4human.org/zh/papers) · [荣耀殿堂](https://lean4human.org/zh/leaderboard)
+$351122,357632,316472,383462,487412,434702,434072,454412$
 
-绑定提交证明时使用的 GitHub 账户，即可在「我的已验证解答」中查看获接纳的首解和后续通过验证的 PR。[个人荣誉与已验证解答](https://lean4human.org/zh/account)
+$371282,406562,443942,519092,378842,376532,463892,314162$
 
-如需更正证明或否证的署名，请在对应题页选择「向 GitHub 公开反馈署名错误」。
+$436802,475232,450872,411842,457382,404252,507992,360362$
 
-A008365 示例先固定 Detlefs 猜想，再用 17 构造反例。只提交解答的 PR 得到了 `disproved` 回执；另一条 PR 同时改动了目标文件，GitHub 阻止了合并。[登记命题](https://github.com/the-omega-institute/lean4human-prover-example-a008365/pull/2) · [提交否证](https://github.com/the-omega-institute/lean4human-prover-example-a008365/pull/4) · [拒绝改题](https://github.com/the-omega-institute/lean4human-prover-example-a008365/pull/5)
+$371492,485102,501272,401942,503582,423152,390392,483002$
+
+$458432,475022,431972,546002,438902,579812,392702,395012$
+
+$363092,464312,531962,466622,493922,529832,498962,585482$
+
+$502322,417692,477752,605642,488072,644672,589472,478172$
+
+$580892,434282,494762,473552,521642,710642,522062,576242$
+
+$540332,543272,468932,447722,565112,602492,644072,531302$
+
+$542642,471242,507782,623282,496652,552092,572462,547472$
+
+$572882,559022,563642,474812,529622,591362,576032,494342$
+
+$527102,642182,556922,574772,565952,635252,549782,513242$
+
+$621392,584222,677252,594092,651002,678302,606062,554192$
+
+$682292,732032,483212,651422,668852,739442,592622,641552$
+
+$537812,450452,633362,540542,556712,702662,637562,637982$
+
+$582122,660242,682502,721142,589052,608192,704342,754952$
+
+$480482,650762,698882,644492,628322,526682,586742,748022$
+
+$532952,602912,681872,626012,674312,652082,717992,662972$
+
+$862052,584432,622442,690272,709592,713372,723032,756842$
+
+$816062,839192,829292,692582,647222,702242,667592,614042$
+
+$614462,693422,657932,609182,884072,714212,764612,758102$
+
+$776162,716102,891662,660662,674522,701822,627902,603332$
+
+$570572,783512,801572,679562,816272,510512,720722,852152$
+
+$852392,838952,890012,851972,964922,729302,616772,835382$
+
+$794222,820052,736892,817742,919382,723452,875912,753482$
+
+$734582,868142,840422,903632$
+
+## Source or original work
+
+Robert Israel supplied the terms, the example, the Maple search and the complete table for OEIS A396527.
+
+## Definitions and assumptions
+
+Order the summands strictly. The first upper twin prime is $5$. Test all smaller positive sums for minimality.
+
+[Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
+
+## Original paper
+
+Least sums with prescribed counts of upper twin prime representations
+
+https://raw.githubusercontent.com/oeis/oeisdata/c777ade805772607a93e5d58e28f18da7a224f64/seq/A396/A396527.seq
+
+Paper 6b2bbf3848baa47a9b8b49b0 / 5 / root
+
+SHA-256: d47a40ee72c221eb0367f8c78ce16d54c0d4f5485e8b45e511da3518fc3ffc54
+
+Robert Israel, OEIS A396527, revision six, lines two through five, seven and eight. Initial terms, linked table and example with offset on line twenty three.
+
+%S A396527 12,50,116,242,290,212,704,662,1292,1334,2072,1892,2342,3722,3614,
+%T A396527 2312,3542,4790,4412,6122,4202,3572,5702,5252,6722,5852,6512,8402,
+%U A396527 10892,8192,6932,10952,10292,11972,10922,14282,11552,16382,17252,17222,18062,16172,18482,13862,20132,17852,16592,23102,22472,28382,24992,29822,28562,21212
+%N A396527 a(n) is the least number that is the sum of two distinct upper twin primes in exactly n ways, or -1 if there is no such number.
+%C A396527 Conjecture: a(n) > 0 for all n.
+%H A396527 Robert Israel, <a href="/A396527/b396527.txt">Table of n, a(n) for n = 1..500</a>
+%e A396527 a(3) = 116 because 116 = 7 + 109 = 13 + 103 = 43 + 73 is the sum of two upper twin primes in exactly 3 ways, and no smaller number works.
